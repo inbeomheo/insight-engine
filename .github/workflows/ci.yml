@@ -155,7 +155,8 @@ jobs:
   # ── Chromium 브라우저 E2E ───────────────────────────────────────────────────
   e2e-no-auth:
     name: E2E (All Local Projects, Chromium)
-    runs-on: ubuntu-latest
+    # Playwright 1.58.2는 ubuntu-latest(26.04)를 지원하지 않아 24.04로 고정한다.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       FLASK_ENV: testing
